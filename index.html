@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>信息提交 · 腾讯问卷</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <style>
+    :root { --bg:#0b1220; --fg:#e5e7eb; --card:#0f172a; --border:#1f2937; --link:#22d3ee; }
+    *{box-sizing:border-box} html,body{height:100%}
+    body{margin:0;background:radial-gradient(1200px 600px at 10% -10%, #1f2937 0%, transparent 60%), var(--bg);
+         color:var(--fg); font:16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, "PingFang SC","Microsoft YaHei", Arial, sans-serif;}
+    .wrap{max-width:980px;margin:24px auto;padding:0 16px}
+    .card{background:linear-gradient(180deg,#0b1220,#0a0f1a); border:1px solid var(--border); border-radius:16px; padding:16px;
+          box-shadow:0 10px 30px rgba(0,0,0,.25);}
+    h1{margin:0 0 8px; font-size:22px}
+    p.meta{margin:0 0 12px; opacity:.8; font-size:14px}
+    iframe{width:100%; height:820px; border:0; border-radius:12px; background:#fff}
+    .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+    a.btn{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;border:1px solid var(--border);
+          background:#0b1220; color:var(--fg); text-decoration:none}
+    a.btn:hover{border-color:#334155}
+    small{opacity:.7}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="row" style="margin-bottom:10px">
+      <h1>📝 信息提交（腾讯问卷）</h1>
+      <a class="btn" href="https://wj.qq.com/s2/23442892/4d41/" target="_blank" rel="noopener">在新窗口打开</a>
+    </div>
+    <p class="meta">若内嵌框未显示，点右上角“在新窗口打开”。</p>
+
+    <div class="card">
+      <!-- 如果你的问卷支持 iframe 专用地址，也可以把 src 改成 .../iframe -->
+      <iframe
+        src="https://wj.qq.com/s2/23442892/4d41/"
+        title="腾讯问卷"
+      >正在加载…</iframe>
+      <div style="margin-top:8px">
+        <small>提示：表单由腾讯问卷托管，数据直接保存到你的问卷后台；访客只能提交，无法修改你网页的代码。</small>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 简单兜底：若 10 秒仍未加载出内容，提示用户改用新窗口
+    setTimeout(() => {
+      const doc = document.querySelector('iframe').contentDocument;
+      if (!doc || doc.body && !doc.body.innerText.trim()) {
+        console.log('iframe 可能未成功加载，建议使用“在新窗口打开”。');
+      }
+    }, 10000);
+  </script>
+</body>
+</html>
